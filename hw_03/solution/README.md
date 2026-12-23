@@ -11,6 +11,14 @@
 
 _Какие данные хранит каждый сервис (ER-диаграмма или описание)._
 
+Profile  PG данные пользователей, УЗ  user_id
+Cards  PG данные карточек объектов  apart_id, user_id
+CardSearch ELK apart_id, geo, price
+Orders  PG данные бронирования booking_id
+Payments PG данные по транзакции (оплате) transaction_id
+
+
+
 ## 2. Выбор БД
 
 _Тип БД для каждого сервиса с обоснованием (таблица)._
