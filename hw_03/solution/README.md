@@ -17,7 +17,11 @@ CardSearch ELK apart_id, geo, price
 Orders  PG данные бронирования booking_id
 Payments PG данные по транзакции (оплате) transaction_id
 
+ER диаграмма заказов, платежей
+![ER диаграмма данных по заказам](diagrams/er_orders.svg)
 
+ER диаграмма возвратов
+![ER диаграмма данных по возвратам](diagrams/er_refunds.svg)
 
 ## 2. Выбор БД
 

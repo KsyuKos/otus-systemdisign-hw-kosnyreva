@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Страница-1" id="KAYyvEyP9lh2S4kmjB3G">
-    <mxGraphModel dx="3113" dy="2667" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#ffffff, #121212)" math="0" shadow="0">
+    <mxGraphModel dx="2168" dy="2048" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#ffffff, #121212)" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -755,19 +755,19 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-204" parent="1" style="rounded=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="Payment" vertex="1">
-          <mxGeometry height="60" width="120" x="1960" y="3080" as="geometry" />
+          <mxGeometry height="60" width="120" x="1960" y="3209.5" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-205" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Запрос оплаты заказа" vertex="1">
           <mxGeometry height="50" width="70" x="2067" y="2620" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-206" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;defaultLabelBackgroundColor=page;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="1790" y="3200" as="sourcePoint" />
-            <mxPoint x="2270" y="3200" as="targetPoint" />
+            <mxPoint x="1790" y="3329.5" as="sourcePoint" />
+            <mxPoint x="2270" y="3329.5" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-207" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Внешний сервис оплаты&lt;div&gt;e-commers&lt;/div&gt;" vertex="1">
-          <mxGeometry height="90" width="170" x="1935" y="3240" as="geometry" />
+          <mxGeometry height="90" width="170" x="1935" y="3369.5" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-211" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="MinlO" vertex="1">
           <mxGeometry height="60" width="60" x="1750" y="2785" as="geometry" />
@@ -822,7 +822,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-222" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;labelBackgroundColor=none;" value="&lt;span style=&quot;font-family: &amp;quot;JetBrains Mono&amp;quot;, monospace; font-size: 9.8pt; background-color: rgb(30, 31, 34); color: rgb(188, 190, 196); text-decoration-line: inherit;&quot;&gt;RabbitMQ&lt;/span&gt;&amp;nbsp;payment.request.topic" vertex="1">
-          <mxGeometry height="30" width="210" x="1774" y="2940" as="geometry" />
+          <mxGeometry height="30" width="210" x="1774.5" y="2940" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-225" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Проверка существования заказа,&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;Контрольная проверка&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;доступности в мастер БД&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="30" width="200" x="2270" y="2870" as="geometry" />
@@ -834,13 +834,13 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-238" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;labelBackgroundColor=none;" value="&lt;span style=&quot;font-family: &amp;quot;JetBrains Mono&amp;quot;, monospace; font-size: 9.8pt; background-color: rgb(30, 31, 34); color: rgb(188, 190, 196); text-decoration-line: inherit;&quot;&gt;RabbitMQ&lt;/span&gt;&amp;nbsp;payment.response.topic" vertex="1">
-          <mxGeometry height="30" width="210" x="1774" y="2985" as="geometry" />
+          <mxGeometry height="30" width="210" x="1774.5" y="2985" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-244" edge="1" parent="1" source="2PpUY2nxnxy_EXLoG3_u-207" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.855;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;" target="2PpUY2nxnxy_EXLoG3_u-204">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-245" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="return source" vertex="1">
-          <mxGeometry height="30" width="60" x="2067" y="3160" as="geometry" />
+          <mxGeometry height="30" width="60" x="2067" y="3289.5" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-247" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Отмена бронирования" vertex="1">
           <mxGeometry height="30" width="60" x="190" y="3425" as="geometry" />
@@ -905,7 +905,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-312" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="return confirm" vertex="1">
-          <mxGeometry height="30" width="60" x="2127" y="3160" as="geometry" />
+          <mxGeometry height="30" width="60" x="2127" y="3289.5" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-314" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="return confirm" vertex="1">
           <mxGeometry height="30" width="60" x="700" y="4250" as="geometry" />
@@ -920,10 +920,10 @@
           <mxGeometry height="30" width="60" x="430" y="3903" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-318" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="event" vertex="1">
-          <mxGeometry height="30" width="60" x="2060" y="2970" as="geometry" />
+          <mxGeometry height="30" width="60" x="2060.5" y="2970" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-319" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="event" vertex="1">
-          <mxGeometry height="30" width="60" x="2105" y="2930" as="geometry" />
+          <mxGeometry height="30" width="60" x="2105.5" y="2930" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-320" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="tcp" vertex="1">
           <mxGeometry height="30" width="60" x="1940" y="2810" as="geometry" />
@@ -932,7 +932,7 @@
           <mxGeometry height="30" width="60" x="370" y="3740" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-333" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="rest" vertex="1">
-          <mxGeometry height="30" width="60" x="1970" y="3170" as="geometry" />
+          <mxGeometry height="30" width="60" x="1970" y="3299.5" as="geometry" />
         </mxCell>
         <mxCell id="2PpUY2nxnxy_EXLoG3_u-334" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="event" vertex="1">
           <mxGeometry height="30" width="60" x="340" y="2855" as="geometry" />
@@ -1414,10 +1414,10 @@
           <mxGeometry height="30" width="60" x="2515" y="2885" as="geometry" />
         </mxCell>
         <mxCell id="EKK6G1t6pnpOPnL6As0--181" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="outbox" vertex="1">
-          <mxGeometry height="30" width="60" x="2260" y="3030" as="geometry" />
+          <mxGeometry height="30" width="60" x="2270" y="3160" as="geometry" />
         </mxCell>
         <mxCell id="EKK6G1t6pnpOPnL6As0--188" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;" value="PG&lt;div&gt;Payment&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="60" x="2240" y="3070.5" as="geometry" />
+          <mxGeometry height="80" width="60" x="2240" y="3200" as="geometry" />
         </mxCell>
         <mxCell id="EKK6G1t6pnpOPnL6As0--192" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="+outbox" vertex="1">
           <mxGeometry height="30" width="60" x="1070" y="4070" as="geometry" />
