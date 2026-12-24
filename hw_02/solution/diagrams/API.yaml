@@ -1,0 +1,304 @@
+openapi: 3.0.3
+info:
+  title: Booking & Orders API
+  description: |
+    API сервиса бронирования апартаментов и проведения платежей.
+
+    ### Ключевые архитектурные правила:
+    * **Аутентификация:** Идентификатор пользователя (`userId`) извлекается на бэкенде из JWT-токена (`Authorization: Bearer <token>`).
+    * **Идемпотентность заказов:** Клиент генерирует UUID (`booking_id`) перед отправкой запроса на создание брони и передает его в заголовке `Idempotency-Key`. В БД `Orders` действует ограничение уникальности по `(booking_id, apart_id, date_period)` для активных статусов.
+    * **Идемпотентность платежей:** Клиент передает `request_id` (UUID попытки оплаты) в заголовке `Idempotency-Key`. В БД `Payments` действует ограничение по `(request_id, transaction_id, booking_id)`.
+  version: 2.0.0
+  contact:
+    email: hello@helloreverb.com
+  license:
+    name: Apache 2.0
+    url: http://apache.org
+
+servers:
+  - url: /api/v1
+    description: API v1
+
+security:
+  - BearerAuth: []
+
+paths:
+  /cards:
+    get:
+      summary: Получить карточку апартамента по ID
+      operationId: getCardById
+      tags:
+        - Cards
+      security: []
+      parameters:
+        - name: card_id
+          in: query
+          required: true
+          description: Уникальный идентификатор апартамента
+          schema:
+            type: integer
+            format: int64
+            example: 123
+      responses:
+        '200':
+          description: Данные карточки получены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Некорректный параметр запроса
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Карточка не найдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      summary: Создать карточку апартамента
+      operationId: createCard
+      tags:
+        - Cards
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardCreateRequest'
+      responses:
+        '201':
+          description: Карточка успешно создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Ошибка валидации входных данных
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Пользователь не авторизован (отсутствует или невалиден JWT)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /cards/{id}/availability:
+    get:
+      summary: Проверить доступность апартамента на выбранные даты
+      operationId: getCardAvailability
+      tags:
+        - Cards
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Идентификатор апартамента
+          schema:
+            type: integer
+            format: int64
+            example: 123
+        - name: from
+          in: query
+          required: true
+          description: Дата заезда (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+            example: '2026-06-10'
+        - name: to
+          in: query
+          required: true
+          description: Дата выезда (YYYY-MM-DD)
+          schema:
+            type: string
+            format: date
+            example: '2026-06-15'
+      responses:
+        '200':
+          description: Статус доступности и актуальная стоимость
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailabilityResponse'
+        '400':
+          description: Некорректный диапазон дат (например, from >= to)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Апартамент не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /cards/search:
+    post:
+      summary: Поиск карточек апартаментов по фильтрам
+      operationId: searchCards
+      tags:
+        - Cards
+      security: []
+      parameters:
+        - name: query
+          in: query
+          required: false
+          description: Поисковая строка (город, адрес, название)
+          schema:
+            type: string
+            example: 'Сочи'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardsSearchRequest'
+      responses:
+        '200':
+          description: Список найденных карточек
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardsSearchResponse'
+        '400':
+          description: Некорректные параметры фильтрации или пагинации
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '408':
+          description: Превышено время ожидания поиска
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /orders:
+    post:
+      summary: Создать бронирование (заказ)
+      description: |
+        Инициирует Saga бронирования. Владелец заказа берется из JWT.
+        Заголовок `Idempotency-Key` содержит `booking_id` (UUID), сгенерированный фронтендом.
+      operationId: createOrder
+      tags:
+        - Orders
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Уникальный идентификатор бронирования (booking_id в формате UUID v4), сгенерированный клиентом для дедупликации.
+          schema:
+            type: string
+            format: uuid
+            example: '550e8400-e29b-41d4-a716-446655440000'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+      responses:
+        '201':
+          description: Бронирование создано и переведено в статус RESERVED (ожидает оплаты)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '200':
+          description: Идемпотентный повтор — возвращено ранее созданное бронирование для данного Idempotency-Key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '400':
+          description: Некорректный формат запроса или отсутствует Idempotency-Key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Пользователь не авторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Конфликт бронирования — даты уже заняты другим пользователем или Idempotency-Key использован с другим телом запроса
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Нарушение бизнес-правил (например, неактуальная цена тарифа или недоступные опции)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /orders/{id}/payments:
+    post:
+      summary: Инициировать оплату бронирования
+      description: |
+        Создает платежную транзакцию в Payment Service для указанного заказа.
+        Плательщик определяется по JWT. Заголовок `Idempotency-Key` содержит `request_id` (UUID попытки оплаты).
+      operationId: createOrderPayment
+      tags:
+        - Payments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Идентификатор заказа (booking_id)
+          schema:
+            type: string
+            format: uuid
+            example: '550e8400-e29b-41d4-a716-446655440000'
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Уникальный идентификатор запроса на оплату (request_id в формате UUID v4).
+          schema:
+            type: string
+            format: uuid
+            example: '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderPaymentRequest'
+      responses:
+        '201':
+          description: Платеж создан и передан в платежный шлюз (возвращает transaction_id и ссылку/данные для подтверждения)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '200':
+          description: Идемпотентный повтор — возвращен статус существующей транзакции по данному request_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '400':
+          description: Некорректный запрос или отсутствует Idempotency-Key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Пользователь не авторизован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
